@@ -1,2 +1,0 @@
-# PhotoWatermark2
-homework

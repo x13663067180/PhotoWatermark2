@@ -1,0 +1,14 @@
+{
+  "watermark_text": "\u00a9 My Watermark",
+  "opacity": 70,
+  "position": "bottom-right",
+  "custom_x": 0,
+  "custom_y": 0,
+  "output_dir": "",
+  "naming_rule": "suffix",
+  "prefix": "wm_",
+  "suffix": "_watermarked",
+  "last_input_dir": "D:/\u7814\u7a76\u751f\u6587\u4ef6\u6c47\u603b/\u7814\u4e00\u4e0a/\u5927\u8bed\u8a00\u6a21\u578b\u8f85\u52a9\u8f6f\u4ef6\u5de5\u7a0b/\u7b2c\u4e8c\u6b21\u4f5c\u4e1a/PhotoWatermark2_mvp1",
+  "last_output_dir": "C:\\Users\\lenovo",
+  "position_mode": "preset"
+}
