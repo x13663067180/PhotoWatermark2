@@ -228,7 +228,7 @@ class WatermarkEngine:
         self.position = "center"  # one of 9 positions or (x, y)
         # 尝试使用系统字体，如果找不到则使用None（默认字体）
         self.font_path = get_system_font()
-        self.font_size = 40
+        self.font_size = 100
         self.bold = False
         self.italic = False
         self.color = (0, 0, 0)  # Black color by default

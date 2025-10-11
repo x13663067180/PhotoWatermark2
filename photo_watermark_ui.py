@@ -174,12 +174,33 @@ class WatermarkUI(QMainWindow):
         self.setCentralWidget(central)
         main_layout = QHBoxLayout(central)
 
-        # ========== 左侧：图片列表 ==========
+        # ========== 左侧：图片列表 + 导入区 ==========
+        # 使用一个左侧面板，将列表放在上方，导入按钮放在下方，保证两部分能占满左侧区域
+        left_panel = QWidget()
+        left_panel_layout = QVBoxLayout(left_panel)
+
         self.list_widget = DraggableListWidget()
         self.list_widget.setIconSize(QSize(80, 80))
         self.list_widget.filesDropped.connect(self.add_image_paths)
         self.list_widget.setMinimumWidth(200)
-        main_layout.addWidget(self.list_widget, 1)
+        # 使列表在垂直方向上可扩展以占满可用空间
+        self.list_widget.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)
+        left_panel_layout.addWidget(self.list_widget, 1)
+
+        # 底部导入控件区域（放在列表下方）
+        import_controls = QWidget()
+        import_layout = QHBoxLayout(import_controls)
+        import_layout.setContentsMargins(0, 0, 0, 0)
+        import_layout.setSpacing(6)
+        import_btn = QPushButton("导入图片")
+        import_btn.clicked.connect(self.import_images)
+        import_folder_btn = QPushButton("导入文件夹")
+        import_folder_btn.clicked.connect(self.import_folder)
+        import_layout.addWidget(import_btn)
+        import_layout.addWidget(import_folder_btn)
+
+        left_panel_layout.addWidget(import_controls)
+        main_layout.addWidget(left_panel, 1)
 
         # ========== 右侧：中间预览 + 右侧配置 ==========
         right_widget = QWidget()
@@ -380,18 +401,12 @@ class WatermarkUI(QMainWindow):
         export_group.setLayout(export_layout)
         right_layout_inner.addWidget(export_group)
 
-        # 操作按钮
+        # 操作按钮（仅保留导出相关按钮；导入按钮已移动到左侧）
         btn_layout = QHBoxLayout()
-        import_btn = QPushButton("导入图片")
-        import_btn.clicked.connect(self.import_images)
-        import_folder_btn = QPushButton("导入文件夹")
-        import_folder_btn.clicked.connect(self.import_folder)
         export_btn = QPushButton("导出带水印图片")
         export_btn.clicked.connect(self.export_images)
         export_as_btn = QPushButton("导出为…")
         export_as_btn.clicked.connect(self.export_as_dialog)
-        btn_layout.addWidget(import_btn)
-        btn_layout.addWidget(import_folder_btn)
         btn_layout.addWidget(export_as_btn)
         btn_layout.addWidget(export_btn)
         right_layout_inner.addLayout(btn_layout)
