@@ -350,8 +350,13 @@ class WatermarkEngine:
 
                 # Apply color with opacity
                 fill_color = (*self.color, self.opacity)
-                draw_text_with_style(draw, (x, y), self.text, font, fill_color, self.bold, self.italic)
-                combined = Image.alpha_composite(img, txt_layer)
+                # 如果存在图片水印（已设置且文件存在），则不绘制文本水印，使图片水印优先并隐藏文本
+                if not (self.image_watermark_path and os.path.exists(self.image_watermark_path)):
+                    draw_text_with_style(draw, (x, y), self.text, font, fill_color, self.bold, self.italic)
+                    combined = Image.alpha_composite(img, txt_layer)
+                else:
+                    # 直接不添加文本图层
+                    combined = img
 
                 # 如果设置了图片水印，则加载并合成（支持 PNG alpha）
                 if self.image_watermark_path and os.path.exists(self.image_watermark_path):
@@ -459,13 +464,17 @@ class WatermarkEngine:
 
             # Apply color with opacity
             fill_color = (*self.color, self.opacity)
-            draw_text_with_style(draw, (x, y), self.text, font, fill_color, self.bold, self.italic)
-            
-            # 计算文本水印边界框（若后续图片水印存在，会被覆盖）
-            watermark_bbox = (x, y, text_width, text_height)
-
-            # 先合成文本到预览
-            preview_combined = Image.alpha_composite(img, txt_layer)
+            # 如果存在图片水印，则跳过绘制文本水印，直接使用原预览图；否则绘制文本并合成
+            if not (self.image_watermark_path and os.path.exists(self.image_watermark_path)):
+                draw_text_with_style(draw, (x, y), self.text, font, fill_color, self.bold, self.italic)
+                # 计算文本水印边界框（若后续图片水印存在，会被覆盖）
+                watermark_bbox = (x, y, text_width, text_height)
+                # 先合成文本到预览
+                preview_combined = Image.alpha_composite(img, txt_layer)
+            else:
+                # 不绘制文本水印，preview_combined 直接为缩放后的原图
+                watermark_bbox = (0, 0, 0, 0)
+                preview_combined = img
 
             # 如果存在图片水印，则在预览上合成并返回图片水印的 bbox（用于拖拽定位）
             if self.image_watermark_path and os.path.exists(self.image_watermark_path):
